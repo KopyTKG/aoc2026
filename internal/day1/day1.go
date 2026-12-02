@@ -7,54 +7,47 @@ import (
 	"github.com/kopytkg/golog/v2"
 )
 
-func Star1() error {
+func Day1() error {
 	file := core.NewFile("internal/day1/data.txt")
 	err := file.ReadAll()
 	if err != nil {
 		return err
 	}
 
-	hmap, err := GetHashMap(file)
-	TruncateMapMax(hmap)
-
-	for k := range *hmap {
-		golog.Warnf("%s => %d", k, (*hmap)[k])
-	}
-
-	sum, err := Sum(hmap)
-
+	s1, err := Star1(file)
 	if err != nil {
 		return err
 	}
 
-	golog.Success(sum)
+	s2, err := Star2(file)
+	if err != nil {
+		return err
+	}
+
+	golog.Success(s1)
+	golog.Success(s2)
 
 	return nil
 }
 
-func Star2() error {
-	file := core.NewFile("internal/day1/data.txt")
-	err := file.ReadAll()
+func Star1(file *core.File) (int, error) {
+	hmap, err := GetHashMap(file)
+	TruncateMapMax(hmap)
+	sum, err := Sum(hmap)
 	if err != nil {
-		return err
+		return -1, err
 	}
+	return sum, nil
+}
 
+func Star2(file *core.File) (int, error) {
 	hmap, err := GetHashMap(file)
 	TruncateMapMin(hmap)
-
-	for k := range *hmap {
-		golog.Warnf("%s => %d", k, (*hmap)[k])
-	}
-
 	sum, err := Sum(hmap)
-
 	if err != nil {
-		return err
+		return -1, err
 	}
-
-	golog.Success(sum)
-
-	return nil
+	return sum, nil
 }
 
 func GetHashMap(file *core.File) (*map[string]int, error) {
