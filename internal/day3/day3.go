@@ -28,9 +28,8 @@ func Day3() error {
 	return nil
 }
 
-func Star1(file *core.File) (int, error) {
+func buildTable(file *core.File) *core.Table {
 	table := core.Table{}
-
 	for y, l := range file.Lines {
 		row := core.Row{Y: float64(y)}
 		for x, c := range l {
@@ -51,7 +50,6 @@ func Star1(file *core.File) (int, error) {
 		if row.Cells == nil {
 			continue
 		}
-
 		if table.Rows != nil {
 			k := table.Rows
 			for k.Below != nil {
@@ -63,7 +61,11 @@ func Star1(file *core.File) (int, error) {
 			table.Rows = &row
 		}
 	}
+	return &table
+}
 
+func Star1(file *core.File) (int, error) {
+	table := buildTable(file)
 	row := table.Rows
 	count := 0
 	// move index lower in rows
@@ -89,46 +91,11 @@ func Star1(file *core.File) (int, error) {
 		}
 		row = row.Below
 	}
-
 	return count, nil
 }
 
 func Star2(file *core.File) (int, error) {
-	table := core.Table{}
-
-	for y, l := range file.Lines {
-		row := core.Row{Y: float64(y)}
-		for x, c := range l {
-			item := core.Cell{}
-			if c == 35 {
-				item.Position = core.Vector2{X: float64(x), Y: float64(y)}
-				if row.Cells != nil {
-					k := row.Cells
-					for k.Next != nil {
-						k = k.Next
-					}
-					k.Next = &item
-				} else {
-					row.Cells = &item
-				}
-			}
-		}
-		if row.Cells == nil {
-			continue
-		}
-
-		if table.Rows != nil {
-			k := table.Rows
-			for k.Below != nil {
-				k = k.Below
-			}
-			k.Below = &row
-
-		} else {
-			table.Rows = &row
-		}
-	}
-
+	table := buildTable(file)
 	row := table.Rows
 	count := 0
 	// move index lower in rows
@@ -168,6 +135,5 @@ func Star2(file *core.File) (int, error) {
 		}
 		row = row.Below
 	}
-
 	return count, nil
 }
