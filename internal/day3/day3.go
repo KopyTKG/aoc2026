@@ -109,10 +109,6 @@ func Star2(file *core.File) (int, error) {
 				cell := cellRow.Cells
 				// validate square against index and target cell
 				for cell != nil {
-					if cell == sqr {
-						cell = cell.Next
-						continue
-					}
 					if cell.Position.X <= sqr.Position.X {
 						cell = cell.Next
 						continue
