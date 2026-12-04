@@ -47,9 +47,8 @@ func Day2() error {
 		return err
 	}
 
-	golog.Success(s1)
-	golog.Success(s2)
-
+	golog.Successf("Day2 s1 = [%d]", s1)
+	golog.Successf("Day2 s2 = [%d]", s2)
 	return nil
 }
 
